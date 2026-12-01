@@ -17,7 +17,33 @@
 检查 robots.txt；在源码里查找 `group.calendar.google.com` / `calendar/embed?src=` / `.ics` / `webcal:`
 / `application/ld+json` 的 Event / `wp-json/tribe/events`；输出实测格式和未来 60 天的活动数，并用实测结果替换本表的推测值。
 
-## 城市数据源表
+## 实测结果（2026-12-01，网络放行后）
+
+### 已验证可用
+
+| 来源 | 结果 |
+|---|---|
+| 关西 Google Calendar | 页面嵌入的 calendar ID 为 base64 编码，解码后是 `milongacalendarjapan@gmail.com`（个人 Gmail 日历，不是 `@group` 形式）。`public/basic.ics` 返回 200，约 1 MB：1,460 个 VEVENT、247 条 RRULE，另有 EXDATE 和 RECURRENCE-ID，时区为 Asia/Tokyo。注意：calendar.google.com 的 robots.txt 对所有爬虫 `Disallow: /`，但公开 ICS 地址本来就是给日历软件订阅用的。是否按“订阅”方式使用，需要你确认。 |
+| hoy-milonga.com 页面结构 | 每个城市一页，含 schema.org `DanceEvent` JSON-LD（BA 页 264 条，覆盖 11/29–12/7）。单个 milonga 的页面需要登录。站点覆盖的城市：buenos-aires、athens、berlin、england、turkiye、miami、sao-paulo、nordrhein-westfalen。 |
+
+### 条款明确禁止抓取或转载（未经书面许可）
+
+| 来源 | 依据 |
+|---|---|
+| tango-argentin.fr（巴黎） | robots.txt 和 FAQ：属于受保护的数据库（法国 CPI L.341-1）；禁止自动采集和再利用，并屏蔽 ClaudeBot 等 AI 爬虫。授权联系 agenda@tango-argentin.fr |
+| tango-calendar.de（德国及巴黎等地） | Impressum“Nutzung”条款：禁止自动、系统地读取，也禁止转入其他日历或 App；robots.txt 屏蔽 `/kalender.ics`。可以申请“数据合作”（提供一个每条都链回原站的 feed）。 |
+| hoy-milonga.com | 使用条款：未经事先书面同意不得复制，否则追究法律责任。 |
+| tangodori.com | 使用条款：禁止 “scrape or abuse the APIs”。 |
+| tangoevents.au（悉尼、墨尔本） | 使用条款第 25 条：禁止自动访问、抓取、聚合，除非事先书面许可。 |
+| airlibre.eu | 通用条款：禁止未经同意复制站点内容。 |
+
+### 没发现限制（robots 允许，条款里没找到相关条文）
+
+sftangowith.us（The Events Calendar 插件）；theronda.us（`Crawl-delay: 1`，不能碰 `/api/events/export`）；maplonga.com（不能碰 `/api/`）；tangocat.net；tangoweekend.org；tangomarathons.com；letrastango.com；lamilongaargentina.com.ar（BA 常规周表 73 条，每条都写明频率：weekly 63、monthly 7 等；没有更新日期，新鲜度未知）。
+
+其余候选来源（romatango、milanotango、tangokalender.nl、istanbulmilonga、tangocity.ru、tangosociety 等）的条款还没检查。
+
+## 城市数据源表（第一轮，仅基于搜索）
 
 可行性：**高** = 有结构化数据（ICS / API / JSON-LD）或带具体日期的规整 HTML；**中** = HTML 需要逐站适配，或只有“常规周表”；**低** = 主要信息在 Facebook、微信或需登录的社群，公开网页数据少或已过时。
 
